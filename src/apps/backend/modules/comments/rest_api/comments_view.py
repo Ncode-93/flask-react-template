@@ -8,7 +8,7 @@ from modules.comments.types import CreateCommentParams, DeleteCommentParams, Upd
 
 class CommentsView(MethodView):
 
-    @access_auth_middleware
+    # @access_auth_middleware
     def get(self, task_id: str, comment_id: str = None):
         print("🟢 Reached GET /comments")
 
@@ -21,7 +21,7 @@ class CommentsView(MethodView):
             comments = CommentsService.get_comments_by_task_id(task_id)
             return jsonify(comments), 200
 
-    @access_auth_middleware
+    # @access_auth_middleware
     def post(self, task_id: str):
         data = request.get_json()
 
@@ -32,7 +32,7 @@ class CommentsView(MethodView):
         comment = CommentsService.create_comment(params)
         return jsonify(comment), 201
 
-    @access_auth_middleware
+    # @access_auth_middleware
     def patch(self, task_id: str, comment_id: str):
         data = request.get_json()
 
@@ -43,7 +43,7 @@ class CommentsView(MethodView):
         comment = CommentsService.update_comment(params)
         return jsonify(comment), 200
 
-    @access_auth_middleware
+    # @access_auth_middleware
     def delete(self, task_id: str, comment_id: str):
         params = DeleteCommentParams(comment_id=comment_id)
         CommentsService.delete_comment(params)
