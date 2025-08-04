@@ -1,7 +1,6 @@
 from flask import jsonify, request
 from flask.views import MethodView
 
-from modules.authentication.rest_api.access_auth_middleware import access_auth_middleware
 from modules.comments.comments_service import CommentsService
 from modules.comments.types import CreateCommentParams, DeleteCommentParams, UpdateCommentParams
 
